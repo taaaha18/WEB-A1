@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Card Component</title>
+    <link rel="stylesheet" href="./CSS/songs.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body data-theme="dark">
+    <div class="container">
+        <div class="header-section">
+        
+  <!--          <button id="theme-toggle" class="theme-toggle">
+                <i class="fas fa-sun"></i>
+            </button>-->
+        </div>
+
+        <!-- Cards Section -->
+        <div class="card-examples">
+            <!-- Horizontal Scroll Wrapper -->
+            <div class="cards-scroll">
+                
+                <!-- Card 1 -->
+                <div class="music-card">
+                    <div class="music-card-image">
+                        <img src="https://i.ytimg.com/vi/TrPvQvbp3Cg/maxresdefault.jpg" alt="Album Cover" class="album-cover">
+                        <div class="play-overlay">
+                            <button class="play-btn">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="music-card-content">
+                        <h3 class="song-title">Blinding Lights</h3>
+                        <p class="artist-info">The Weeknd</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="music-card">
+                    <div class="music-card-image">
+                        <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=300&h=300&fit=crop&crop=center" alt="Album Cover" class="album-cover">
+                        <div class="play-overlay">
+                            <button class="play-btn">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="music-card-content">
+                        <h3 class="song-title">Shape of You</h3>
+                        <p class="artist-info">Ed Sheeran</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="music-card">
+                    <div class="music-card-image">
+                        <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=300&h=300&fit=crop&crop=center" alt="Album Cover" class="album-cover">
+                        <div class="play-overlay">
+                            <button class="play-btn">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="music-card-content">
+                        <h3 class="song-title">Perfect</h3>
+                        <p class="artist-info">Ed Sheeran</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="music-card">
+                    <div class="music-card-image">
+                        <img src="https://images.unsplash.com/photo-1520637836862-4d197d17c13a?w=300&h=300&fit=crop&crop=center" alt="Album Cover" class="album-cover">
+                        <div class="play-overlay">
+                            <button class="play-btn">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="music-card-content">
+                        <h3 class="song-title">Levitating</h3>
+                        <p class="artist-info">Dua Lipa, DaBaby</p>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="music-card">
+                    <div class="music-card-image">
+                        <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=300&h=300&fit=crop&crop=center" alt="Album Cover" class="album-cover">
+                        <div class="play-overlay">
+                            <button class="play-btn">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="music-card-content">
+                        <h3 class="song-title">Peaches</h3>
+                        <p class="artist-info">Justin Bieber, Daniel Caesar, Giveon</p>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="music-card">
+                    <div class="music-card-image">
+                        <img src="https://images.unsplash.com/photo-1520637836862-4d197d17c13a?w=300&h=300&fit=crop&crop=center" alt="Album Cover" class="album-cover">
+                        <div class="play-overlay">
+                            <button class="play-btn">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="music-card-content">
+                        <h3 class="song-title">Stay</h3>
+                        <p class="artist-info">The Kid LAROI, Justin Bieber</p>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="music-card">
+                    <div class="music-card-image">
+                        <img src="https://images.unsplash.com/photo-1520637836862-4d197d17c13a?w=300&h=300&fit=crop&crop=center" alt="Album Cover" class="album-cover">
+                        <div class="play-overlay">
+                            <button class="play-btn">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="music-card-content">
+                        <h3 class="song-title">Good 4 U</h3>
+                        <p class="artist-info">Olivia Rodrigo</p>
+                    </div>
+                </div>
+
+            </div> <!-- end cards-scroll -->
+        </div>
+    </div>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        const themeIcon = themeToggle.querySelector('i');
+
+        // Check for saved theme or default to dark
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        body.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+
+        function updateThemeIcon(theme) {
+            if (theme === 'light') {
+                themeIcon.className = 'fas fa-moon';
+            } else {
+                themeIcon.className = 'fas fa-sun';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,447 @@
+
+:root {
+  /* Dark theme (default) */
+  --bg-primary: #121212;
+  --bg-secondary: #1a1a1a;
+  --bg-card: #1a1a1a;
+  --bg-card-hover: #282828;
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --border-color: #404040;
+  --shadow: rgba(0, 0, 0, 0.3);
+  --shadow-hover: rgba(0, 0, 0, 0.5);
+  --accent: #1db954;
+  --accent-hover: #1ed760;
+  --gradient-start: #1db954;
+  --gradient-end: #1ed760;
+  --play-btn-shadow: rgba(29, 185, 84, 0.3);
+  --play-btn-hover-shadow: rgba(29, 185, 84, 0.4);
+}
+
+[data-theme="light"] {
+
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f0f0f0;
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  --border-color: #dee2e6;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --shadow-hover: rgba(0, 0, 0, 0.15);
+  --accent: #1db954;
+  --accent-hover: #1ed760;
+  --gradient-start: #1db954;
+  --gradient-end: #1ed760;
+  --play-btn-shadow: rgba(29, 185, 84, 0.2);
+  --play-btn-hover-shadow: rgba(29, 185, 84, 0.3);
+}
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    padding: 20px 0;
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    height: 40vh;
+    overflow: hidden;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header Section */
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.header-section h1 {
+    text-align: left;
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--text-primary);
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.theme-toggle:hover {
+    background: var(--bg-card-hover);
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px var(--shadow-hover);
+}
+
+.theme-toggle i {
+    font-size: 16px;
+}
+
+/* Music Card Component */
+.music-card {
+    background-color: var(--bg-card);
+    border-radius: 12px;
+    padding: 20px;
+    width: 220px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    margin-right: 20px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px var(--shadow);
+    border: 1px solid transparent;
+}
+
+.music-card:hover {
+    background-color: var(--bg-card-hover);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px var(--shadow-hover);
+    border-color: var(--border-color);
+}
+
+/* Image Container */
+.music-card-image {
+    position: relative;
+    width: 100%;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    box-shadow: 0 4px 15px var(--shadow);
+}
+
+.album-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.music-card:hover .album-cover {
+    transform: scale(1.05);
+}
+
+/* Play Button Overlay */
+.play-overlay {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.3s ease;
+}
+
+.music-card:hover .play-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.play-btn {
+    background-color: var(--accent);
+    border: none;
+    border-radius: 50%;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 6px 16px var(--play-btn-shadow);
+}
+
+.play-btn:hover {
+    background-color: var(--accent-hover);
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px var(--play-btn-hover-shadow);
+}
+
+.play-btn:active {
+    transform: scale(0.95);
+}
+
+.play-btn i {
+    color: #000000;
+    font-size: 18px;
+    margin-left: 2px;
+}
+
+/* Card Content */
+.music-card-content {
+    padding: 0 6px;
+}
+
+.song-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.artist-info {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.music-card:hover .song-title {
+    color: var(--text-primary);
+}
+
+.music-card:hover .artist-info {
+    color: var(--text-primary);
+}
+
+/* Cards Section */
+.card-examples {
+    margin-top: 20px;
+}
+
+/* Horizontal Scroll Container */
+.cards-scroll {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 20px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scroll-behavior: smooth;
+}
+
+.cards-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.music-card:last-child {
+    margin-right: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .music-card {
+        width: 200px;
+        padding: 18px;
+        margin-right: 18px;
+    }
+    
+    .song-title {
+        font-size: 16px;
+    }
+    
+    .artist-info {
+        font-size: 14px;
+    }
+    
+    .play-btn {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .play-btn i {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 16px 0;
+    }
+    
+    .container {
+        padding: 0 16px;
+    }
+    
+    .header-section h1 {
+        font-size: 1.75rem;
+    }
+    
+    .music-card {
+        width: 180px;
+        padding: 16px;
+        margin-right: 16px;
+    }
+    
+    .song-title {
+        font-size: 16px;
+    }
+    
+    .artist-info {
+        font-size: 14px;
+    }
+    
+    .play-btn {
+        width: 48px;
+        height: 48px;
+    }
+    
+    .play-btn i {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 640px) {
+    .header-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .header-section h1 {
+        font-size: 1.6rem;
+    }
+    
+    .music-card {
+        width: 160px;
+        padding: 14px;
+        margin-right: 14px;
+    }
+    
+    .song-title {
+        font-size: 15px;
+    }
+    
+    .artist-info {
+        font-size: 13px;
+    }
+    
+    .play-btn {
+        width: 44px;
+        height: 44px;
+    }
+    
+    .play-btn i {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 12px;
+    }
+    
+    .header-section h1 {
+        font-size: 1.5rem;
+    }
+    
+    .music-card {
+        width: 140px;
+        padding: 12px;
+        margin-right: 12px;
+    }
+    
+    .song-title {
+        font-size: 14px;
+    }
+    
+    .artist-info {
+        font-size: 12px;
+    }
+    
+    .play-btn {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .play-btn i {
+        font-size: 14px;
+    }
+    
+    .music-card-content {
+        padding: 0 4px;
+    }
+}
+
+/* Focus states for accessibility */
+.theme-toggle:focus,
+.play-btn:focus,
+.music-card:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Animation for theme transition */
+.music-card,
+.theme-toggle,
+body,
+.container {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .music-card {
+        border-width: 2px;
+    }
+    
+    .theme-toggle {
+        border-width: 2px;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .music-card,
+    .theme-toggle,
+    .play-btn,
+    .album-cover,
+    .play-overlay {
+        transition: none;
+    }
+    
+    .music-card:hover {
+        transform: none;
+    }
+    
+    .music-card:hover .album-cover {
+        transform: none;
+    }
+    
+    .play-btn:hover {
+        transform: none;
+    }
+    
+    .theme-toggle:hover {
+        transform: none;
+    }
+}

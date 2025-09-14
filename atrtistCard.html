@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artist Cards Demo</title>
+    <link rel="stylesheet" href="./CSS/artistCard.css">
+</head>
+<body>
+    <div class="demo-container">
+        <header class="demo-header">
+            <h3>Popular Artists</h3>
+            <div class="theme-controls">
+                <a href="#" class="show-all">Show all</a>
+            </div>
+        </header>
+        
+        <div class="artist-cards-container">
+            <div class="artist-card">
+                <div class="artist-image">
+                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=150&h=150&fit=crop&crop=face" alt="Pritam">
+                </div>
+                <div class="artist-info">
+                    <h3 class="artist-name">Pritam</h3>
+                    <p class="artist-label">Artist</p>
+                </div>
+            </div>
+
+            <div class="artist-card">
+                <div class="artist-image">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=150&h=150&fit=crop&crop=face" alt="AMusic">
+                </div>
+                <div class="artist-info">
+                    <h3 class="artist-name">AMusic</h3>
+                    <p class="artist-label">Artist</p>
+                </div>
+            </div>
+
+            <div class="artist-card">
+                <div class="artist-image">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face" alt="Atif Aslam">
+                </div>
+                <div class="artist-info">
+                    <h3 class="artist-name">Atif Aslam</h3>
+                    <p class="artist-label">Artist</p>
+                </div>
+            </div>
+
+            <div class="artist-card">
+                <div class="artist-image">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face" alt="Shubh">
+                </div>
+                <div class="artist-info">
+                    <h3 class="artist-name">Shubh</h3>
+                    <p class="artist-label">Artist</p>
+                </div>
+            </div>
+
+            <div class="artist-card">
+                <div class="artist-image">
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&h=150&fit=crop&crop=face" alt="Arun Jain">
+                </div>
+                <div class="artist-info">
+                    <h3 class="artist-name">Arun Jain</h3>
+                    <p class="artist-label">Artist</p>
+                </div>
+            </div>
+
+            <div class="artist-card">
+                <div class="artist-image">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face" alt="Maanu">
+                </div>
+                <div class="artist-info">
+                    <h3 class="artist-name">Maanu</h3>
+                    <p class="artist-label">Artist</p>
+                </div>
+            </div>
+
+            <div class="artist-card">
+                <div class="artist-image">
+                    <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRETraqkav99oDFbUFGsbCDZl0Mteg_X51A8QGEdAE7vwEtf5WxDLa__Nl6HP71zQTFI7scIFhdXe-HvmMlZTX9grvaQBvTHDmR8-dRxiCzGQ" alt="Arijit Singh">
+                </div>
+                <div class="artist-info">
+                    <h3 class="artist-name">Arijit Singh</h3>
+                    <p class="artist-label">Artist</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        // Check for saved theme or default to light
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        body.setAttribute('data-theme', savedTheme);
+        updateToggleIcon(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateToggleIcon(newTheme);
+        });
+
+        function updateToggleIcon(theme) {
+            themeToggle.textContent = theme === 'light' ? '🌙' : '☀️';
+        }
+    </script>
+</body>
+</html>

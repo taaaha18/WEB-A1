@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Navigation</title>
+    <link rel="stylesheet" href="./CSS/logging.css">
+</head>
+<body>
+    <div class="overlay"></div>
+    <div class="nav-container">
+        <button class="close-btn" onclick="closeNav()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </button>
+        
+        <nav class="nav-menu">
+            <ul class="nav-list">
+                <li class="nav-item primary">
+                    <a href="#" class="nav-link">Log in</a>
+                </li>
+                <li class="nav-item primary">
+                    <a href="#" class="nav-link">Sign up</a>
+                </li>
+                <li class="nav-item divider"></li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Premium</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Help</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Download</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Privacy</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Terms</a>
+                </li>
+            </ul>
+        </nav>
+        
+        <div class="theme-toggle">
+            <button class="theme-btn" onclick="toggleTheme()">
+                <span class="theme-icon">🌙</span>
+                <span class="theme-text">Dark Mode</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Theme toggle functionality
+        function toggleTheme() {
+            const body = document.body;
+            const themeBtn = document.querySelector('.theme-btn');
+            const themeIcon = document.querySelector('.theme-icon');
+            const themeText = document.querySelector('.theme-text');
+            
+            if (body.classList.contains('light-theme')) {
+                body.classList.remove('light-theme');
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark Mode';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.add('light-theme');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light Mode';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Load saved theme
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const body = document.body;
+            const themeIcon = document.querySelector('.theme-icon');
+            const themeText = document.querySelector('.theme-text');
+            
+            if (savedTheme === 'light') {
+                body.classList.add('light-theme');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light Mode';
+            }
+        }
+
+        // Close navigation
+        function closeNav() {
+            document.querySelector('.nav-container').classList.add('closing');
+            setTimeout(() => {
+                // In a real app, this would navigate back or close the modal
+                console.log('Navigation closed');
+            }, 300);
+        }
+
+        // Initialize theme on page load
+        document.addEventListener('DOMContentLoaded', loadTheme);
+    </script>
+</body>
+</html>

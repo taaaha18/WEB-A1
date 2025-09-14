@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Navbar</title>
+    <link rel="stylesheet" href="./CSS/navbar.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+           
+           <div class="navbar-left">
+                <div class="spotify-logo">
+                    <i class="fab fa-spotify"></i>
+                </div>
+            </div>
+            
+
+            <!-- Center - Home icon and Search bar -->
+            <div class="navbar-center">
+                <div class="nav-icons">
+                    <button class="nav-btn home-btn">
+                        <i class="fas fa-home"></i>
+                    </button>
+                </div>
+                <div class="search-container">
+                    <div class="search-bar">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" placeholder="What do you want to play?" class="search-input">
+                        <i class="fas fa-sliders-h browse-icon"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right side - Premium, Support, Download, Install App, Profile -->
+            <div class="navbar-right">
+                <span class="nav-link">Premium</span>
+                <span class="nav-link">Support</span>
+                <span class="nav-link">Download</span>
+                <button class="install-btn">
+                    <i class="fas fa-download"></i>
+                    Install App
+                </button>
+                <button class="profile-btn">
+                    <span class="profile-text">Signup</span>
+                </button>
+                <button class="login-btn" onclick="showLogin()">Log in</button>
+            </div>
+        </div>
+    </nav>
+
+    <script>
+        function showLogin() {
+        
+             window.open('logging.html', '_blank');
+            
+            
+        }
+    </script>
+</body>
+</html>

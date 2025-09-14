@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotify Clone</title>
+  <style>
+    /* CSS Custom Properties for Theme Colors */
+    :root {
+      --bg-primary: #121212;
+      --bg-secondary: #1a1a1a;
+      --text-primary: #ffffff;
+      --text-secondary: #b3b3b3;
+      --border-color: #282828;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --text-primary: #000000;
+      --text-secondary: #6c757d;
+      --border-color: #dee2e6;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Theme Toggle Button - Fixed Position */
+    .theme-toggle-fixed {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: var(--text-primary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .theme-toggle-fixed:hover {
+      background: var(--bg-primary);
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .theme-toggle-fixed i {
+      font-size: 18px;
+    }
+
+    /* Navbar stays on top */
+    iframe.navbar {
+      width: 100%;
+      height: 80px;
+      border: none;
+      background-color: transparent;
+    }
+
+    /* Main container (Sidebar + Content) */
+    .main-container {
+      display: flex;
+      height: calc(100vh - 80px);
+      background-color: var(--bg-primary);
+    }
+
+    /* Sidebar */
+    iframe.sidebar {
+      width: 25%;
+      border: none;
+      height: 100%;
+      background-color: transparent;
+    }
+
+    /* Content area */
+    .content {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      background-color: var(--bg-primary);
+      transition: background-color 0.3s ease;
+    }
+
+    /* Content sections */
+    .content-section {
+      margin-bottom: 40px;
+    }
+
+    .content h1, .content h2, .content h3 {
+      margin-bottom: 20px;
+      color: var(--text-primary);
+      transition: color 0.3s ease;
+    }
+
+    /* Songs iframe container */
+    .songs-container {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      white-space: nowrap;
+      scrollbar-width: none;
+      margin-bottom: 40px;
+    }
+
+    .songs-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    iframe.songs {
+      width: 100%;
+      height: 250px;
+      border: none;
+      display: inline-block;
+      background-color: transparent;
+    }
+
+    /* Artist cards iframe */
+    iframe.artist-cards {
+      width: 100%;
+      height: 300px;
+      border: none;
+      background-color: transparent;
+    }
+
+    /* Bottom navigation */
+    iframe.bottom-nav {
+      width: 100%;
+      height: 100px;
+      border: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      z-index: 1000;
+      background-color: transparent;
+    }
+
+    /* Add padding to content to avoid overlap with fixed bottom nav */
+    .content {
+      padding-bottom: 120px;
+    }
+
+    /* Fixed bottom nav container */
+    .fixed-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      z-index: 1000;
+      background-color: var(--bg-secondary);
+      transition: background-color 0.3s ease;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .theme-toggle-fixed {
+        top: 15px;
+        right: 15px;
+        width: 45px;
+        height: 45px;
+      }
+      
+      iframe.sidebar {
+        width: 30%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .main-container {
+        flex-direction: column;
+      }
+      
+      iframe.sidebar {
+        width: 100%;
+        height: 200px;
+      }
+      
+      .content {
+        padding: 15px;
+        padding-bottom: 140px;
+      }
+      
+      .theme-toggle-fixed {
+        top: 10px;
+        right: 10px;
+        width: 40px;
+        height: 40px;
+      }
+      
+      .theme-toggle-fixed i {
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .content {
+        padding: 10px;
+        padding-bottom: 150px;
+      }
+      
+      .content-section {
+        margin-bottom: 30px;
+      }
+      
+      .songs-container {
+        margin-bottom: 30px;
+      }
+      
+      iframe.songs {
+        height: 220px;
+      }
+      
+      iframe.artist-cards {
+        height: 280px;
+      }
+    }
+
+    /* Loading state for iframes */
+    iframe {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    iframe.loaded {
+      opacity: 1;
+    }
+
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Focus states for accessibility */
+    .theme-toggle-fixed:focus {
+      outline: 2px solid #1db954;
+      outline-offset: 2px;
+    }
+  </style>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Global Theme Toggle Button -->
+  <button class="theme-toggle-fixed" id="globalThemeToggle" onclick="toggleGlobalTheme()">
+    <i class="fas fa-moon" id="themeIcon"></i>
+  </button>
+
+  <!-- Navbar -->
+  <iframe src="navbar.html" class="navbar" onload="this.classList.add('loaded')"></iframe>
+
+  <!-- Sidebar + Content -->
+  <div class="main-container">
+    <!-- Sidebar -->
+    <iframe src="sideCard.html" class="sidebar" onload="this.classList.add('loaded')"></iframe>
+
+    <!-- Main content -->
+    <div class="content">
+      <!-- Trending Songs Section -->
+      <div class="content-section">
+        <h3>Trending Songs</h3>
+        <div class="songs-container">
+          <iframe src="songs.html" class="songs" onload="this.classList.add('loaded')"></iframe>
+        </div>
+      </div>
+
+      <!-- Popular Artists Section -->
+      <div class="content-section">
+        <iframe src="atrtistCard.html" class="artist-cards" onload="this.classList.add('loaded')"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Bottom Navigation -->
+  <div class="fixed-bottom-nav">
+    <iframe src="bottomNav.html" class="bottom-nav" onload="this.classList.add('loaded')"></iframe>
+  </div>
+
+  <script>
+    // Global Theme Management System
+    function toggleGlobalTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      
+      // Update main page theme
+      document.documentElement.setAttribute('data-theme', newTheme);
+      
+      // Update theme icon
+      const themeIcon = document.getElementById('themeIcon');
+      themeIcon.className = newTheme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
+      
+      // Store theme preference
+      localStorage.setItem('globalTheme', newTheme);
+      
+      // Broadcast theme change to all iframes
+      broadcastThemeChange(newTheme);
+      
+      console.log('Theme changed to:', newTheme);
+    }
+
+    function broadcastThemeChange(theme) {
+      // Get all iframes
+      const iframes = document.querySelectorAll('iframe');
+      
+      iframes.forEach(iframe => {
+        try {
+          // Try to access iframe content and update theme
+          if (iframe.contentWindow && iframe.contentWindow.updateTheme) {
+            iframe.contentWindow.updateTheme(theme);
+          }
+          
+          // Also try to set data attribute on iframe document
+          if (iframe.contentDocument && iframe.contentDocument.documentElement) {
+            iframe.contentDocument.documentElement.setAttribute('data-theme', theme);
+          }
+        } catch (e) {
+          // Cross-origin restrictions - iframe will need to listen to storage events
+          console.log('Could not directly update iframe theme, using localStorage method');
+        }
+      });
+      
+      // Dispatch a custom event for iframes to listen to
+      window.dispatchEvent(new CustomEvent('themeChanged', { 
+        detail: { theme: theme }
+      }));
+    }
+
+    // Initialize theme on page load
+    function initializeTheme() {
+      const savedTheme = localStorage.getItem('globalTheme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      
+      const themeIcon = document.getElementById('themeIcon');
+      themeIcon.className = savedTheme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
+      
+      // Broadcast initial theme to all iframes after they load
+      setTimeout(() => {
+        broadcastThemeChange(savedTheme);
+      }, 1000);
+    }
+
+    // Listen for theme changes from other windows/tabs
+    window.addEventListener('storage', function(e) {
+      if (e.key === 'globalTheme') {
+        const newTheme = e.newValue;
+        document.documentElement.setAttribute('data-theme', newTheme);
+        const themeIcon = document.getElementById('themeIcon');
+        themeIcon.className = newTheme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
+        broadcastThemeChange(newTheme);
+      }
+    });
+
+    // Initialize when DOM is loaded
+    document.addEventListener('DOMContentLoaded', initializeTheme);
+    
+    // Also initialize when window loads (fallback)
+    window.addEventListener('load', initializeTheme);
+
+    // Add keyboard shortcut for theme toggle (Ctrl/Cmd + Shift + T)
+    document.addEventListener('keydown', function(e) {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'T') {
+        e.preventDefault();
+        toggleGlobalTheme();
+      }
+    });
+
+    // Accessibility: Add ARIA labels
+    document.getElementById('globalThemeToggle').setAttribute('aria-label', 'Toggle theme');
+  </script>
+</body>
+</html>

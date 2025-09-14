@@ -1,0 +1,236 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Dark theme (default) */
+:root {
+    --bg-color: #000000;
+    --text-color: #ffffff;
+    --text-secondary: #cccccc;
+    --border-color: #333333;
+    --hover-bg: #1a1a1a;
+    --overlay-bg: rgba(0, 0, 0, 0.8);
+}
+
+/* Light theme */
+body.light-theme {
+    --bg-color: #ffffff;
+    --text-color: #000000;
+    --text-secondary: #666666;
+    --border-color: #e0e0e0;
+    --hover-bg: #f5f5f5;
+    --overlay-bg: rgba(255, 255, 255, 0.95);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Overlay background */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--overlay-bg);
+    z-index: 1;
+}
+
+/* Navigation container */
+.nav-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--bg-color);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    animation: slideIn 0.3s ease-out;
+}
+
+.nav-container.closing {
+    animation: slideOut 0.3s ease-in forwards;
+}
+
+/* Close button */
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+    z-index: 11;
+}
+
+.close-btn:hover {
+    background-color: var(--hover-bg);
+}
+
+.close-btn svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+}
+
+/* Navigation menu */
+.nav-menu {
+    flex: 1;
+    padding: 80px 30px 30px;
+    overflow-y: auto;
+}
+
+.nav-list {
+    list-style: none;
+    max-width: 400px;
+}
+
+.nav-item {
+    margin-bottom: 8px;
+}
+
+.nav-item.divider {
+    height: 1px;
+    background-color: var(--border-color);
+    margin: 30px 0;
+}
+
+.nav-link {
+    display: block;
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 16px 0;
+    font-size: 18px;
+    font-weight: 400;
+    transition: color 0.2s ease, background-color 0.2s ease;
+    border-radius: 8px;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.nav-item.primary .nav-link {
+    font-weight: 600;
+    font-size: 20px;
+}
+
+.nav-link:hover {
+    background-color: var(--hover-bg);
+    color: var(--text-color);
+}
+
+/* Theme toggle */
+.theme-toggle {
+    padding: 20px 30px;
+    border-top: 1px solid var(--border-color);
+}
+
+.theme-btn {
+    background: none;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    padding: 12px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    width: 100%;
+    justify-content: center;
+}
+
+.theme-btn:hover {
+    background-color: var(--hover-bg);
+    border-color: var(--text-secondary);
+}
+
+.theme-icon {
+    font-size: 18px;
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+/* Responsive design */
+@media (min-width: 768px) {
+    .nav-container {
+        width: 400px;
+        border-right: 1px solid var(--border-color);
+    }
+    
+    .nav-menu {
+        padding: 80px 40px 30px;
+    }
+    
+    .theme-toggle {
+        padding: 20px 40px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .nav-container {
+        width: 450px;
+    }
+    
+    .nav-link {
+        font-size: 19px;
+        padding: 18px 12px;
+    }
+    
+    .nav-item.primary .nav-link {
+        font-size: 22px;
+    }
+}
+
+/* Focus states for accessibility */
+.close-btn:focus,
+.nav-link:focus,
+.theme-btn:focus {
+    outline: 2px solid #007AFF;
+    outline-offset: 2px;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Print styles */
+@media print {
+    .nav-container {
+        display: none;
+    }
+}
